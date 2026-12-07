@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsubscribe Labyrinth</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="unsubscribe"><script src="../common.js"></script>
+<main><h1>Unsubscribe Labyrinth</h1><p class="lede">We're sorry to see you go. Please confirm you want to stop not receiving fewer emails.</p>
+<div class="stage"><div id="s"></div><div class="msg" id="m"></div><p class="small">Step <b id="n">1</b> of <b id="of">4</b></p></div>
+<div class="why"><b>Why it's annoying:</b> Double negatives, pre-checked boxes, swapped button colours, and a step counter that grows. Real unsubscribe flows do all of these. (No emails exist. You can't actually be subscribed to anything.)</div>
+<script>
+const steps=[
+ {q:"Do you want to not stop receiving emails?",a:[["Yes","stay"],["No","next"]]},
+ {q:"Uncheck the box below if you don't want to not be removed from our non-promotional list.",box:"Keep me un-unsubscribed",a:[["Continue","boxnext"]]},
+ {q:"Are you sure you're not unsure?",a:[["Cancel","next","green"],["Confirm","stay","pink"]]},
+ {q:"Why are you leaving? (required)",sel:["I get too many emails","I get too few emails","I'm leaving for another newsletter 💔","I'm a duck"],a:[["Submit","next"]]},
+ {q:"Would you like to unsubscribe from all emails, or just the ones you don't read?",a:[["Just those","next"],["All","next"],["Neither","stay"]]},
+ {q:"Last step! Type UNSUBSCRIBE backwards to confirm.",inp:"EBIRCSBUSNU",a:[["Confirm","inp"]]}];
+let i=0,of=4;const S=$('#s'),m=$('#m');
+function render(){const st=steps[i];$('#n').textContent=i+1;$('#of').textContent=of;let h=`<p style="font-size:1.15rem;font-weight:bold">${st.q}</p>`;
+ if(st.box)h+=`<label><input type="checkbox" id="bx" checked> ${st.box}</label><br><br>`;
+ if(st.sel)h+=`<select id="sel">${st.sel.map(o=>`<option>${o}</option>`).join('')}</select><br><br>`;
+ if(st.inp)h+=`<input id="ip" autocomplete="off"><br><br>`;
+ h+='<div class="row">'+st.a.map((a,k)=>`<button class="btn ${a[2]||(k?'ghost':'')}" data-k="${k}">${a[0]}</button>`).join('')+'</div>';S.innerHTML=h;
+ S.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act(st.a[b.dataset.k][1]))}
+function next(){i++;if(i>=of-1&&of<steps.length)of++;if(i>=steps.length){S.innerHTML='<p style="font-size:1.3rem">🎉 You have been unsubscribed! Changes take effect in 10–14 business years.</p>';say(m,'','');return}say(m,'');render()}
+function act(k){if(k==='stay'){say(m,"Great news! You're still subscribed. Back to step 1 🙂","bad");i=0;of=4;render()}
+ else if(k==='boxnext'){if($('#bx').checked){say(m,"Box was checked, so you chose to stay. Back to step 1!","bad");i=0;render()}else next()}
+ else if(k==='inp'){if($('#ip').value.trim().toUpperCase()==='EBIRCSBUSNU')next();else say(m,"That's not UNSUBSCRIBE backwards. Hint: it's EBIRCSBUSNU.","bad")}
+ else next()}
+render();
+</script>
+</main></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Existential CAPTCHA</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="captcha"><script src="../common.js"></script>
+<main><h1>Existential CAPTCHA</h1><p class="lede">Before continuing, please prove you are human. Humans are, after all, famously sure of things.</p>
+<div class="stage">
+ <p id="q" style="font-weight:bold;font-size:1.15rem"></p>
+ <div id="g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:360px"></div>
+ <div class="row" style="margin-top:.8rem"><button class="btn blue" id="v">Verify</button><button class="btn ghost" id="sk">Skip (adds 2 more)</button></div>
+ <div class="msg" id="m"></div><p class="small">Round <span id="r">1</span> of <span id="t">3</span></p>
+</div>
+<div class="why"><b>Why it's annoying:</b> Real CAPTCHAs already make you argue with a machine about whether a pole counts as part of a traffic light. These skip the pretense.</div>
+<script>
+const Q=[["Select all squares containing regret",["🌮","📧","🎸","🧾","🛒","💍","🍕","📱","🏋️"]],
+["Select all squares that are thinking about you",["🐈","🪴","🧦","🦆","🪑","🍞","🗿","🧠","🌚"]],
+["Select all squares that are NOT a square",["⬛","⬜","🟥","🟦","🟩","🟨","🟪","🟧","🟫"]],
+["Select the squares you would trust with a secret",["🦜","📢","🐶","🐟","📰","🤐","🦉","🕵️","🐝"]],
+["Select all images of a bicycle that is having a good day",["🚲","🚲","🚲","🚲","🚲","🚲","🚲","🚲","🚲"]],
+["Select the squares where the emoji is behind you",["👀","👻","🫥","🐒","🦒","🤖","🧛","🐌","🎈"]]];
+let round=1,total=3,cur;const g=$('#g'),m=$('#m');
+function load(){cur=Q[rnd(0,Q.length-1)];$('#q').textContent=cur[0];g.innerHTML='';cur[1].forEach(e=>{const b=document.createElement('button');b.className='btn ghost';b.style.cssText='font-size:2.2rem;height:90px';b.textContent=e;b.onclick=()=>{b.dataset.on=b.dataset.on?'':'1';b.style.background=b.dataset.on?'var(--yellow)':'#fff'};g.appendChild(b)});$('#r').textContent=round;$('#t').textContent=total}
+$('#v').onclick=()=>{if(round>=total&&Math.random()<.5){say(m,"✅ You are human. Probably. Welcome to a page that is exactly this page.","ok");round=1;total=3;setTimeout(load,1500);return}
+ round++;if(round>total)total++;say(m,["Hmm, that's what a robot would pick.","Close, but the 🧦 was thinking about you too.","Please try again, more humanly.","Correct! But you answered too confidently."][rnd(0,3)],'bad');load()};
+$('#sk').onclick=()=>{total+=2;load()};load();
+</script>
+</main></body></html>

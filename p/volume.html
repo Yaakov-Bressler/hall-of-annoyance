@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volume Catapult</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="volume"><script src="../common.js"></script>
+<main><h1>Volume Catapult</h1><p class="lede">Set your volume by launching the ball. Wherever it lands is your new volume.</p>
+<div class="stage">
+ <canvas id="c" width="720" height="260" style="width:100%;border:3px solid var(--ink);border-radius:8px;background:linear-gradient(#bde0fe,#fff)"></canvas>
+ <div class="row" style="margin-top:.6rem">
+  <label>Angle <input type="range" id="a" min="10" max="80" value="45"></label>
+  <label>Power: hold the button!</label>
+  <button class="btn pink" id="f">🧨 Hold to charge</button>
+ </div>
+ <p style="font-size:1.4rem">Volume: <b id="vol">50</b>%</p>
+</div>
+<div class="why"><b>Why it's annoying:</b> A volume slider is a solved problem. This "unsolves" it with gravity. Bonus: there's wind.</div>
+<script>
+const c=$('#c'),x=c.getContext('2d');let ball=null,power=0,charging=null,wind=(Math.random()-.5)*.08,vol=50;
+function scale(){x.fillStyle='#1b1033';for(let i=0;i<=10;i++){const px=100+i*60;x.fillRect(px,240,2,20);x.font='12px sans-serif';x.fillText(i*10,px-6,236)}x.fillRect(0,258,720,2)}
+function draw(){x.clearRect(0,0,720,260);scale();x.font='14px sans-serif';x.fillText('wind '+(wind>0?'→':'←')+' '+Math.abs(wind*100).toFixed(1),620,20);
+ x.save();x.translate(40,240);x.rotate(-$('#a').value*Math.PI/180);x.fillStyle='#ff3ea5';x.fillRect(0,-6,50,12);x.restore();
+ x.fillStyle='#3d5afe';x.fillRect(10,20,power*1.2,10);
+ if(ball){x.beginPath();x.arc(ball.x,ball.y,8,0,7);x.fillStyle='#ffe14d';x.fill();x.stroke()}}
+function step(){if(ball){ball.vx+=wind;ball.vy+=.25;ball.x+=ball.vx;ball.y+=ball.vy;
+ if(ball.y>=250){vol=Math.max(0,Math.min(100,Math.round((ball.x-100)/6)));$('#vol').textContent=vol+(ball.x>700?' (ball lost, volume set to max)':ball.x<100?' (muted. forever?)':'');ball=null;wind=(Math.random()-.5)*.08}}
+ if(charging)power=Math.min(100,power+1.5);draw();requestAnimationFrame(step)}
+const start=e=>{e.preventDefault();if(!ball){charging=true;power=0}},fire=()=>{if(!charging)return;charging=null;const a=$('#a').value*Math.PI/180,v=power/6;ball={x:40,y:240,vx:Math.cos(a)*v,vy:-Math.sin(a)*v};power=0};
+$('#f').onpointerdown=start;addEventListener('pointerup',fire);step();
+</script>
+</main></body></html>

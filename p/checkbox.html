@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Unchecking Checkbox</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="checkbox"><script src="../common.js"></script>
+<main><h1>The Unchecking Checkbox</h1><p class="lede">Tick the box to agree, then press Continue. The box has a short attention span.</p>
+<div class="stage">
+ <label style="font-size:1.3rem;display:inline-flex;gap:.6rem;align-items:center;position:relative" id="lab"><input type="checkbox" id="cb" style="width:28px;height:28px"> I agree to the terms</label>
+ <div class="row" style="margin-top:1rem"><button class="btn green" id="go">Continue</button></div>
+ <p class="small">Box mood: <span id="mood">attentive</span></p>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Forms that "forget" what you entered. The box unchecks itself after a moment, and the Continue button only counts if you click it fast enough. (Tip: you have about 1 second.)</div>
+<script>
+const cb=$('#cb'),m=$('#m');let t,flips=0;
+cb.onchange=()=>{clearTimeout(t);if(cb.checked){$('#mood').textContent='committed';t=setTimeout(()=>{cb.checked=false;flips++;$('#mood').textContent=["bored","distracted","having second thoughts","went to get a snack","ghosting you"][flips%5];
+ if(flips%3===0){$('#lab').style.flexDirection=$('#lab').style.flexDirection?'':'row-reverse'}},rnd(900,1600))}};
+$('#go').onclick=()=>{if(cb.checked){say(m,"✅ Agreed! Welcome. Please agree again on the next page (there is no next page).","ok");clearTimeout(t)}else say(m,"You must agree to the terms. The box says you didn't.","bad")};
+</script>
+</main></body></html>

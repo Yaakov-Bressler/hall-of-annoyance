@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helpful Hank</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="chatbot"><script src="../common.js"></script>
+<main><h1>Helpful Hank</h1><p class="lede">Hank is our support assistant. Hank is very, very helpful.</p>
+<div class="stage">
+ <p>Just a calm page you can read in peace. Hank respects that. Hank respects that so much.</p>
+ <p class="small">Hank re-opens himself after you close him. After the 6th close, he gets the hint.</p>
+</div>
+<div class="why"><b>Why it's annoying:</b> Chat widgets that bounce, ding, pop open uninvited and pretend to type forever. Hank does all four (minus the sound, we're not monsters).</div>
+<div id="hank" style="position:fixed;right:16px;bottom:44px;z-index:90;width:300px;max-width:85vw;display:none" class="modal">
+ <div class="row" style="justify-content:space-between"><b>🤖 Hank (Support)</b><button class="btn ghost" id="hx" style="padding:.1rem .5rem">✕</button></div>
+ <div id="log" style="height:180px;overflow:auto;margin:.5rem 0;font-size:.95rem"></div>
+ <div class="row"><input id="in" placeholder="Ask Hank anything" style="flex:1;min-width:0"><button class="btn" id="snd">➤</button></div>
+</div>
+<button id="bub" class="btn pink" style="position:fixed;right:16px;bottom:44px;z-index:89;border-radius:50%;width:64px;height:64px;font-size:1.6rem;animation:pop 1s infinite">💬</button>
+<script>
+const hank=$('#hank'),log=$('#log');let closes=0;
+const R=["Great question! Have you tried our FAQ? It's a picture of me.","I'm sorry, I didn't understand that. Did you mean 'buy premium'?","Let me connect you with a human… All humans are busy. I am the human now.","Hank is typing…","Hank is still typing…","That's above my pay grade. I'm paid in compliments.","Is there anything else I can help you with? (There isn't.)"];
+const add=(t,me)=>{log.innerHTML+=`<p style="text-align:${me?'right':'left'}"><span style="background:${me?'var(--yellow)':'#eef'};padding:.3rem .6rem;border-radius:10px;display:inline-block">${t}</span></p>`;log.scrollTop=1e9};
+function open(){hank.style.display='block';$('#bub').style.display='none';if(!log.innerHTML)add("Hi!! 👋 I noticed you've been on this page for 2 seconds. Need help? Need help? Need help?")}
+$('#bub').onclick=open;
+$('#hx').onclick=()=>{hank.style.display='none';$('#bub').style.display='block';closes++;
+ if(closes<6)setTimeout(()=>{open();add(["Did you mean to close me? Re-opened just in case!","Hi again! Still here!","I'm not clingy, you're clingy.","I'll just wait here then.","Okay okay, last time, I promise."][closes-1])},1500+closes*500);else $('#bub').style.animation='none'};
+$('#snd').onclick=()=>{const v=$('#in').value.replace(/[<>&]/g,'');if(!v)return;add(v,1);$('#in').value='';add('Hank is typing…');setTimeout(()=>add(R[rnd(0,R.length-1)]),1600)};
+setTimeout(open,1200);
+</script>
+</main></body></html>

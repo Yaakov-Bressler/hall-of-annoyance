@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guilt-Trip Newsletter</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="newsletter"><script src="../common.js"></script>
+<main><h1>Guilt-Trip Newsletter</h1><p class="lede">Wait! Before you go… would you like to join our newsletter?</p>
+<div class="stage center">
+ <div id="box">
+  <h2 style="margin:.2rem">📬 Join 4 people who get our newsletter!</h2>
+  <p>Weekly tips on bread, sadness, and bread-related sadness.</p>
+  <input placeholder="you@example.com" style="width:100%;max-width:340px" disabled title="Demo only: nothing is collected">
+  <div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn green" id="yes">Yes please!</button></div>
+  <p><a href="#" id="no" class="small"></a></p>
+ </div>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> "Confirmshaming": the decline option is written to make you feel bad. This one escalates. (The email box is disabled on purpose. Nothing is collected.)</div>
+<script>
+const N=["No thanks, I don't like saving money","No, I prefer being uninformed","No, I enjoy missing out","No, I hate bread and joy","No, please tell my mom I said no","No. I am a monster.","No, and I'll think about this decision tonight","No, I accept the consequences (there are none)","ok fine I'll leave you alone 😢"];
+let i=0;const no=$('#no');no.textContent=N[0];
+no.onclick=e=>{e.preventDefault();i++;if(i>=N.length){$('#box').innerHTML='<p style="font-size:1.4rem">💔 We\'ll be okay. Probably. We\'re writing a newsletter about it.</p>';return}
+ no.textContent=N[i];no.style.fontSize=Math.max(9,14-i)+'px';$('#yes').style.transform=`scale(${1+i*.12})`};
+$('#yes').onclick=()=>say($('#m'),"Yay! Just kidding, there's no newsletter. You're free. 🕊️","ok");
+</script>
+</main></body></html>

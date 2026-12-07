@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Molasses</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="scroll"><script src="../common.js"></script>
+<main><h1>Terms of Molasses</h1><p class="lede">Please read and scroll to the bottom of our Terms of Service to continue.</p>
+<div class="stage">
+ <div class="row"><b>Scroll mood:</b> <span id="mood">normal</span></div>
+ <div id="box" style="height:320px;overflow:hidden;border:3px solid var(--ink);border-radius:8px;padding:0 1rem;margin-top:.5rem;position:relative;background:#fffef6"><div id="inner"></div></div>
+ <div class="row" style="margin-top:.7rem"><button class="btn green" id="ag" disabled>I agree</button><span class="small">Progress: <b id="pr">0</b>%</span></div>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Scroll-jacking. The page decides how your mouse wheel works: sometimes slow, sometimes reversed, sometimes it bounces you back up. (It only affects the box above; the rest of the page scrolls normally.)</div>
+<script>
+const inner=$('#inner'),box=$('#box');let y=0,mode=0;const modes=[["normal",1],["molasses",.08],["reversed",-1],["excited",4],["sleepy",0]];
+const clause=["The User agrees to agree.","Section {n} supersedes Section {n} where Section {n} is applicable.","We may change these terms at any time, including retroactively and in your dreams.","You grant us a perpetual license to the vibe of your username.","Clause {n} intentionally left blank.","If you have read this far, you are eligible for absolutely nothing.","The Company is not responsible for the Company.","All disputes will be settled by a game of rock-paper-scissors (best of 101)."];
+let h='';for(let i=1;i<=60;i++)h+=`<p><b>${i}.</b> ${clause[i%clause.length].replaceAll('{n}',i)}</p>`;inner.innerHTML=h+'<p><b>END.</b> You made it. 🏁</p>';
+function apply(){const max=inner.scrollHeight-box.clientHeight;y=Math.max(0,Math.min(max,y));inner.style.transform=`translateY(${-y}px)`;const p=Math.round(y/max*100);$('#pr').textContent=p;$('#ag').disabled=p<100}
+box.addEventListener('wheel',e=>{e.preventDefault();y+=e.deltaY*modes[mode][1];if(Math.random()<.01){y=0;say($('#m'),"Oops! A gust of wind scrolled you to the top.",'bad')}apply()},{passive:false});
+let ty;box.addEventListener('touchstart',e=>ty=e.touches[0].clientY);box.addEventListener('touchmove',e=>{e.preventDefault();y+=(ty-e.touches[0].clientY)*modes[mode][1];ty=e.touches[0].clientY;apply()},{passive:false});
+box.tabIndex=0;box.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();y+=40*modes[mode][1];apply()}});
+setInterval(()=>{mode=rnd(0,modes.length-1);$('#mood').textContent=modes[mode][0]},2500);
+$('#ag').onclick=()=>say($('#m'),"Thank you! Terms have been updated. Please read them again.","ok"),setTimeout(()=>{},0);
+$('#ag').addEventListener('click',()=>setTimeout(()=>{y=0;apply()},1500));
+</script>
+</main></body></html>

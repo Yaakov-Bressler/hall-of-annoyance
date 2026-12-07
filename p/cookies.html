@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie Hydra</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="cookies"><script src="../common.js"></script>
+<main><h1>Cookie Hydra</h1><p class="lede">We value your privacy. That's why we will ask you about it forever.</p>
+<div class="stage">
+ <p>This is a lovely article about bread. Bread is great. Some bread is crusty. Other bread is soft. All bread is, to some degree, bread.</p>
+ <p>Heads cut so far: <b id="cnt">0</b></p>
+ <button class="btn ghost" id="again">Summon the hydra</button>
+</div>
+<div class="why"><b>Why it's annoying:</b> "Reject all" spawns two new banners. "Manage preferences" opens 40 toggles that all default to ON. "Accept" is huge and glowing. (Banners stop multiplying after 16. No cookies are actually set.)</div>
+<div id="layer"></div>
+<script>
+let cut=0,live=0;const layer=$('#layer');
+const flavors=["Chocolate chip","Oatmeal raisin (sorry)","Third-party","Fourth-party","Essential™","Legitimate Interest","Snickerdoodle","Fortune","Tracking (artisanal)","Gluten-free analytics"];
+function spawn(){if(live>=16)return;live++;const d=document.createElement('div');d.className='modal win';
+ d.style.cssText=`position:fixed;z-index:${100+live};left:${rnd(2,55)}vw;top:${rnd(8,60)}vh;max-width:360px;width:90vw`;
+ d.innerHTML=`<b>🍪 ${flavors[rnd(0,flavors.length-1)]} cookies</b><p class="small">We and our 1,417 partners would like to remember everything about you, forever, lovingly.</p>
+ <div class="row"><button class="btn green" style="font-size:1.2rem;flex:1">ACCEPT ALL ✨</button></div>
+ <div class="row" style="margin-top:.4rem"><a href="#" class="r small">reject all</a> · <a href="#" class="p small">manage preferences</a></div>`;
+ d.querySelector('.btn').onclick=()=>{d.remove();live--;$('#cnt').textContent=++cut};
+ d.querySelector('.r').onclick=e=>{e.preventDefault();d.remove();live--;$('#cnt').textContent=++cut;spawn();spawn()};
+ d.querySelector('.p').onclick=e=>{e.preventDefault();let h='<b>Preferences</b><div style="max-height:200px;overflow:auto">';for(let i=1;i<=40;i++)h+=`<label style="display:block"><input type="checkbox" checked> Partner #${rnd(100,999)} (legitimate interest)</label>`;
+  d.innerHTML=h+'</div><button class="btn" style="margin-top:.5rem">Save (accepts all)</button>';d.querySelector('.btn').onclick=()=>{d.remove();live--;$('#cnt').textContent=++cut}};
+ layer.appendChild(d)}
+spawn();$('#again').onclick=spawn;
+</script>
+</main></body></html>

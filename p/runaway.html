@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shy Button</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="runaway"><script src="../common.js"></script>
+<main><h1>The Shy Button</h1><p class="lede">Please accept our terms. The 'Accept' button is just a little shy.</p>
+<div class="stage" id="st" style="min-height:360px;overflow:hidden">
+ <p>By clicking Accept, you agree to agree.</p>
+ <button class="btn green" id="b" style="position:absolute;left:40%;top:55%;transition:left .18s,top .18s">Accept</button>
+ <div class="msg" id="m" style="position:absolute;bottom:.8rem;left:1.5rem"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Buttons should stay where you left them. This one gets tired eventually (try ~15 times), or use the keyboard: Tab to it and press Enter, you sneaky human.</div>
+<script>
+const b=$('#b'),st=$('#st'),m=$('#m');let n=0;
+const lines=["Nope","Too slow","Almost!","Hehe","Not today","Ok I'm tired","…"];
+function flee(){if(n>=15)return;n++;const W=st.clientWidth-b.offsetWidth-20,H=st.clientHeight-b.offsetHeight-50;
+ b.style.left=rnd(10,W)+'px';b.style.top=rnd(40,H)+'px';b.textContent=lines[Math.min(n/2|0,lines.length-1)];if(n>=15){b.textContent='Accept (fine)';}}
+b.addEventListener('pointerenter',flee);b.addEventListener('touchstart',e=>{if(n<15){e.preventDefault();flee()}},{passive:false});
+b.onclick=()=>say(m,"🎉 Accepted! You now own 1/40th of a timeshare in a lighthouse.","ok");
+</script>
+</main></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw Your Country</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="flag"><script src="../common.js"></script>
+<main><h1>Draw Your Country</h1><p class="lede">Select your country of residence. Dropdowns are so 1999 — just draw your flag.</p>
+<div class="stage">
+ <div class="row" style="align-items:flex-start">
+  <canvas id="c" width="360" height="240" style="border:3px solid var(--ink);border-radius:6px;background:#fff;touch-action:none;max-width:100%"></canvas>
+  <div id="pal" style="display:grid;grid-template-columns:repeat(2,36px);gap:4px"></div>
+ </div>
+ <div class="row" style="margin-top:.7rem"><button class="btn" id="sub">Select country</button><button class="btn ghost" id="clr">Clear</button></div>
+ <p>Selected country: <b id="sel">none</b></p>
+</div>
+<div class="why"><b>Why it's annoying:</b> The "AI flag recognizer" here is a dice roll wearing a lab coat. (Your drawing never leaves your screen.)</div>
+<script>
+const c=$('#c'),x=c.getContext('2d');let col='#e63946',down=false;
+['#e63946','#ffffff','#1d3557','#2a9d8f','#ffd60a','#000000','#ff7f11','#6a4c93','#8ecae6','#2b9348'].forEach(h=>{const b=document.createElement('button');b.style.cssText=`width:36px;height:36px;border:3px solid var(--ink);border-radius:6px;background:${h};cursor:pointer`;b.onclick=()=>col=h;$('#pal').appendChild(b)});
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+c.onpointerdown=e=>{down=true;x.beginPath();x.moveTo(...pos(e))};
+c.onpointermove=e=>{if(!down)return;x.lineTo(...pos(e));x.strokeStyle=col;x.lineWidth=14;x.lineCap='round';x.stroke()};
+onpointerup=()=>down=false;
+$('#clr').onclick=()=>x.clearRect(0,0,c.width,c.height);
+const guesses=["Antarctica (there is no flag, so this is close enough)","The Moon","Narnia","A country that is mostly a Wednesday","Atlantis (submerged edition)","Denmark? No. Wait. Lesser Denmark","Your neighbour's country","Switzerland but sad","Error: flag too beautiful","Pending review by the Flag Council (6–8 weeks)"];
+$('#sub').onclick=()=>{$('#sel').textContent='Analyzing brushstrokes…';setTimeout(()=>$('#sel').textContent=guesses[rnd(0,guesses.length-1)],1200)};
+</script>
+</main></body></html>

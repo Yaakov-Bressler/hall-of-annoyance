@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday in Pi</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="pi-birthday"><script src="../common.js"></script>
+<main><h1>Birthday in Pi</h1><p class="lede">Every birthday appears somewhere in π. Just tell us where.</p>
+<div class="stage center">
+ <p style="font-size:1.2rem">At what index of π can we find your birthday?</p>
+ <input id="i" type="number" min="1" value="1" style="width:160px;text-align:center">
+ <div class="row" style="justify-content:center;margin:.5rem 0"><button class="btn ghost" data-d="-1">−1</button><button class="btn ghost" data-d="1">+1</button><button class="btn ghost" data-d="100">+100</button></div>
+ <p style="font-family:monospace;font-size:2.2rem;margin:.3rem" id="out"></p>
+ <p class="small">Format: MM-DD-YY (we read 6 digits from that position)</p>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Technically every 6-digit date does appear in the first ~ few million digits of π. Technically. We only have the first 1000 though.</div>
+<script>
+const PI="14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593344612847564823378678316527120190914564856692346034861045432664821339360726024914127372458700660631558817488152092096282925409171536436789259036001133053054882046652138414695194151160943305727036575959195309218611738193261179310511854807446237996274956735188575272489122793818301194912983367336244065664308602139494639522473719070217986094370277053921717629317675238467481846766940513200056812714526356082778577134275778960917363717872146844090122495343014654958537105079227968925892354201995611212902196086403441815981362977477130996051870721134999999837297804995105973173281609631859502445945534690830264252230825334468503526193118817101000313783875288658753320838142061717766914730359825349042875546873115956286388235378759375195778185778053217122680661300192787661119590921642019893";
+const i=$('#i'),out=$('#out');
+function show(){let n=Math.max(1,Math.min(PI.length-6,+i.value||1));i.value=n;const s=PI.substr(n-1,6);out.textContent=`${s.slice(0,2)}-${s.slice(2,4)}-${s.slice(4)}`;
+ const mm=+s.slice(0,2),dd=+s.slice(2,4);say($('#m'),mm>=1&&mm<=12&&dd>=1&&dd<=31?"✔ That's a real date! Is it yours? We'll never know.":"✘ That's not a date. Keep going. Only "+(PI.length-n)+" digits left.",mm>=1&&mm<=12&&dd>=1&&dd<=31?'ok':'bad');}
+i.oninput=show;document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{i.value=+i.value+ +b.dataset.d;show()});show();
+</script>
+</main></body></html>

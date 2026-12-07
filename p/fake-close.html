@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the Real ✕</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="fake-close"><script src="../common.js"></script>
+<main><h1>Find the Real ✕</h1><p class="lede">Here's a popup. Close it. Should be easy.</p>
+<div class="stage center"><p>Popups closed: <b id="c">0</b></p><button class="btn" id="o">Open popup</button></div>
+<div class="why"><b>Why it's annoying:</b> Fake close buttons are a real dark pattern: the "✕" is part of the ad. Here, only one ✕ works, and it's the tiny grey one that moves when you get near. (Press Escape if you give up.)</div>
+<div id="L"></div>
+<script>
+const L=$('#L');let open=false;
+const ads=["Wow! You are the 1,000,000th visitor (again)!","Local bread near you wants to meet!","One weird trick to close popups"];
+function show(){if(open)return;open=true;const bg=document.createElement('div');bg.className='modal-bg';
+ let xs='';for(let i=0;i<11;i++)xs+=`<button class="fx btn" style="position:absolute;left:${rnd(0,90)}%;top:${rnd(0,90)}%;padding:.2rem .5rem;font-size:${rnd(12,26)}px;background:${['#ff4d4d','#fff','#ffe14d'][rnd(0,2)]}">✕</button>`;
+ bg.innerHTML=`<div class="modal" style="min-height:320px"><h2 style="margin-top:1.5rem">${ads[rnd(0,2)]}</h2><p>Click any ✕ to close.</p>${xs}<span id="rx" style="position:absolute;right:6px;bottom:4px;font-size:9px;color:#bbb;cursor:pointer;transition:all .3s">✕</span><div class="msg" id="fm"></div></div>`;
+ L.appendChild(bg);let dodges=0;
+ bg.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{say(bg.querySelector('#fm'),["That ✕ was an ad. Thanks for clicking!","Opened 0 new tabs (you're welcome)","Close! Not that one though.","That ✕ is decorative."][rnd(0,3)],'bad');b.remove()});
+ const rx=bg.querySelector('#rx');rx.onmouseenter=()=>{if(dodges++<3){rx.style.right=rnd(6,300)+'px';rx.style.bottom=rnd(4,280)+'px'}};
+ rx.onclick=()=>{bg.remove();open=false;$('#c').textContent=+$('#c').textContent+1};
+ bg.addEventListener('keydown',()=>{});}
+addEventListener('keydown',e=>{if(e.key==='Escape'){L.innerHTML='';open=false}});
+$('#o').onclick=show;setTimeout(show,800);
+</script>
+</main></body></html>

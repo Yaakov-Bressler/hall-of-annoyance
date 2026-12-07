@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Delete Switch</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="delete-account"><script src="../common.js"></script>
+<main><h1>The Delete Switch</h1><p class="lede">Would you like to delete your account? Just flip the switch. The switch is a sliding-block puzzle.</p>
+<div class="stage center">
+ <p style="font-size:1.3rem;font-weight:bold">Would you like to delete your account?</p>
+ <div id="board" style="display:inline-grid;grid-template-columns:repeat(3,80px);grid-template-rows:repeat(3,80px);gap:6px;background:var(--ink);padding:6px;border-radius:12px"></div>
+ <p class="small">Slide tiles into the empty space. Get the ✔ tile into the <b>top-left</b> (YES) or <b>top-right</b> (NO) corner.</p>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="shuf">Shuffle again (why?)</button></div>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> A binary choice deserves a binary control, not an 8-puzzle. (No account exists. Nothing gets deleted.)</div>
+<script>
+const tiles=['YES','·','NO','·','✔','·','·','·',''];
+let b=[...tiles];const board=$('#board'),m=$('#m');
+function draw(){board.innerHTML='';b.forEach((t,i)=>{const d=document.createElement('button');d.className='btn';
+ d.style.cssText='width:80px;height:80px;font-size:1.4rem;padding:0;'+(t===''?'visibility:hidden':'')+(t==='✔'?'background:var(--green);color:#fff':t==='YES'||t==='NO'?'background:#fff':'');
+ d.textContent=t;d.onclick=()=>mv(i);board.appendChild(d);});}
+function nb(i){const r=Math.floor(i/3),c=i%3,o=[];if(r)o.push(i-3);if(r<2)o.push(i+3);if(c)o.push(i-1);if(c<2)o.push(i+1);return o;}
+function mv(i){const e=b.indexOf('');if(!nb(i).includes(e))return;[b[i],b[e]]=[b[e],b[i]];draw();check();}
+function check(){const k=b.indexOf('✔');
+ if(k===0)say(m,"You chose… the tile formerly known as YES. Are you sure? Please solve again to confirm.","bad");
+ else if(k===2)say(m,"Great, you kept your account! We've also subscribed you to 4 newsletters as a thank-you.","ok");else say(m,'');}
+function shuffle(){b=[...tiles];for(let n=0;n<120;n++){const e=b.indexOf('');const o=nb(e);const j=o[rnd(0,o.length-1)];[b[j],b[e]]=[b[e],b[j]];}
+ if(b.indexOf('✔')===0||b.indexOf('✔')===2)return shuffle();draw();say(m,'');}
+$('#shuf').onclick=shuffle;shuffle();
+</script>
+</main></body></html>

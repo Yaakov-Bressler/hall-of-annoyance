@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day-by-Day Date Picker</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="date"><script src="../common.js"></script>
+<main><h1>Day-by-Day Date Picker</h1><p class="lede">Please select your date of birth. We start from the very beginning, for fairness.</p>
+<div class="stage center">
+ <p id="d" style="font-size:2rem;font-family:monospace;margin:.3rem"></p>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="p">◀ day</button><button class="btn" id="n">day ▶</button></div>
+ <div class="row" style="justify-content:center;margin-top:.6rem"><label class="small"><input type="checkbox" id="turbo"> Turbo mode (2 days per click, premium)</label></div>
+ <div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn green" id="ok">This is my birthday</button></div>
+ <div class="msg" id="m"></div>
+ <p class="small">Clicks needed to reach 1995: roughly 728,000. Hold down the button? Nope, that's disabled for your safety.</p>
+</div>
+<div class="why"><b>Why it's annoying:</b> Date pickers that start at today and make you click "previous month" 400 times are real. This one just commits to the bit.</div>
+<script>
+let d=new Date(0);d.setFullYear(1,0,1);let clicks=0;
+const fmt=()=>$('#d').textContent=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}).replace(/(\d+)$/,y=>'Year '+y);
+const go=k=>{d.setDate(d.getDate()+k*($('#turbo').checked?2:1));clicks++;fmt();if(clicks===50)say($('#m'),"You've clicked 50 times. Only ~727,950 to go! 💪");if(clicks===200)say($('#m'),"Have you considered being born earlier?")};
+$('#n').onclick=()=>go(1);$('#p').onclick=()=>go(-1);
+$('#ok').onclick=()=>say($('#m'),"Happy birthday! Sadly, you must be at least 13 years old to view this content. You are ~"+(2026-d.getFullYear())+" years old. Hmm, actually, that's fine. Access granted to absolutely nothing.","ok");fmt();
+</script>
+</main></body></html>

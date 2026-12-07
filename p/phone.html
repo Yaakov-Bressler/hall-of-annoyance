@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Calculator</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="phone"><script src="../common.js"></script>
+<main><h1>Phone Calculator</h1><p class="lede">Please enter your phone number. Keyboards are a security risk, so use the calculator.</p>
+<div class="stage center">
+ <p>Target: any 10-digit number you like. Current value:</p>
+ <p id="v" style="font-family:monospace;font-size:2rem;background:var(--ink);color:var(--yellow);padding:.4rem;border-radius:8px;overflow-wrap:anywhere"></p>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:420px;margin:0 auto">
+  <button class="btn ghost" data-o="*3">× 3</button><button class="btn ghost" data-o="+7">+ 7</button><button class="btn ghost" data-o="/5">÷ 5</button><button class="btn ghost" data-o="-2">− 2</button>
+  <button class="btn pink" data-o="floor">FLOOR</button><button class="btn pink" data-o="sqrt">√</button><button class="btn pink" data-o="sq">x²</button><button class="btn pink" data-o="log">LOG₁₀</button>
+ </div>
+ <div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn green" id="sub">Submit</button><button class="btn ghost" id="rs">Reset</button></div>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Every number is reachable, in theory. You start from a random number, and there's no backspace. (Nothing is submitted anywhere.)</div>
+<script>
+let v;const V=$('#v'),m=$('#m');
+const reset=()=>{v=Math.random()*1000;draw()};const draw=()=>V.textContent=String(+v.toPrecision(15));
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;
+ if(o==='floor')v=Math.floor(v);else if(o==='sqrt')v=Math.sqrt(Math.abs(v));else if(o==='sq')v=v*v;else if(o==='log')v=Math.log10(Math.abs(v)||1);else v=eval(v+o);
+ if(!isFinite(v)||Math.abs(v)>1e15){v=Math.random()*1000;say(m,"Number got too big and wandered off. Here's a new one.","bad")}draw()});
+$('#sub').onclick=()=>{const s=String(v);if(/^\d{10}$/.test(s))say(m,"📞 Thanks! We'll call you at "+s+" never. (Nothing was sent.)","ok");else say(m,"That doesn't look like a phone number. It looks like "+s+".","bad")};
+$('#rs').onclick=()=>{say(m,"Reset costs one dignity point. Deducted.");reset()};reset();
+</script>
+</main></body></html>

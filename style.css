@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+:root{--pink:#ff3ea5;--yellow:#ffe14d;--blue:#3d5afe;--ink:#1b1033;--paper:#fffaf0;--green:#1fbf75;--red:#ff4d4d}
+html,body{margin:0}
+body{font-family:"Comic Sans MS","Comic Neue","Trebuchet MS",system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.45}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:var(--ink);color:#fff;font-size:.95rem;flex-wrap:wrap}
+.topbar a{color:var(--yellow);text-decoration:none;font-weight:bold}
+.topbar .n{opacity:.7}
+main{max-width:860px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:.4rem 0 .2rem;transform:rotate(-1deg)}
+.lede{font-size:1.1rem;margin:0 0 1.5rem}
+.stage{background:#fff;border:4px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);padding:1.5rem;position:relative;min-height:240px}
+.btn{font:inherit;font-weight:bold;font-size:1rem;padding:.6rem 1.1rem;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pink{background:var(--pink);color:#fff}.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.ghost{background:#fff}
+input,select,textarea{font:inherit;font-size:1.05rem;padding:.5rem .7rem;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.msg{margin-top:1rem;min-height:1.5em;font-weight:bold}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.why{margin-top:2rem;padding:1rem 1.2rem;border-left:6px solid var(--pink);background:#fff0f8;border-radius:6px}
+.why b{color:var(--pink)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.small{font-size:.85rem;opacity:.75}
+.center{text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(27,16,51,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem}
+.modal{background:#fff;border:4px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);padding:1.5rem;max-width:460px;width:100%;position:relative}
+.win{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.foot{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:.8rem;padding:.3rem;background:var(--yellow);border-top:3px solid var(--ink);z-index:60}

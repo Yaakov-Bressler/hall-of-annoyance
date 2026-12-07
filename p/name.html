@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alphabet Slot Machine</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="name"><script src="../common.js"></script>
+<main><h1>Alphabet Slot Machine</h1><p class="lede">Please enter your name. Each letter is won on a slot machine, as nature intended.</p>
+<div class="stage center">
+ <p style="font-family:monospace;font-size:2rem;min-height:2.5rem;border-bottom:3px dashed var(--ink)" id="nm">&nbsp;</p>
+ <div id="reel" style="font-size:4rem;font-family:monospace;width:120px;height:110px;margin:0 auto;border:4px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--yellow);display:flex;align-items:center;justify-content:center">?</div>
+ <div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn pink" id="pull">🎰 Pull lever</button><button class="btn" id="keep" disabled>Keep letter</button><button class="btn ghost" id="bk">⌫ (costs 3 pulls)</button></div>
+ <div class="msg" id="m"></div><p class="small">Pulls: <b id="pl">0</b></p>
+</div>
+<div class="why"><b>Why it's annoying:</b> Turning text entry into gambling. Somehow the letter Q comes up 30% of the time. (Your name isn't stored anywhere.)</div>
+<script>
+const A="QQQQQQQQQQABCDEFGHIJKLMNOPQRSTUVWXYZ -'";let cur='',name='',pulls=0,debt=0,spinning=false;
+$('#pull').onclick=()=>{if(spinning)return;spinning=true;$('#keep').disabled=true;let k=0;const t=setInterval(()=>{cur=A[rnd(0,A.length-1)];$('#reel').textContent=cur===' '?'␣':cur;if(++k>14){clearInterval(t);spinning=false;$('#keep').disabled=debt>0;pulls++;$('#pl').textContent=pulls;if(debt>0){debt--;say($('#m'),'Paying off backspace debt… '+debt+' pulls left.','bad')}else say($('#m'),'')}},60)};
+$('#keep').onclick=()=>{name+=cur;$('#nm').textContent=name||' ';$('#keep').disabled=true;if(name.length===4)say($('#m'),"Nice name so far! It's very… "+name+".","ok")};
+$('#bk').onclick=()=>{if(!name)return;name=name.slice(0,-1);$('#nm').textContent=name||' ';debt+=3;say($('#m'),'Backspace granted. You owe 3 pulls.','bad')};
+</script>
+</main></body></html>

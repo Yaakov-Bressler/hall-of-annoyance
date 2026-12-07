@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Loading Bar of Doubt</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="loading"><script src="../common.js"></script>
+<main><h1>The Loading Bar of Doubt</h1><p class="lede">Your content is loading. It loads faster if you believe in it.</p>
+<div class="stage">
+ <div style="height:40px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#eee"><div id="bar" style="height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink),var(--pink) 12px,var(--yellow) 12px,var(--yellow) 24px);transition:width .2s"></div></div>
+ <p><b id="pct">0</b>% · Estimated time remaining: <b id="eta">3 seconds</b></p>
+ <p id="st" class="small">Status: waiting for encouragement</p>
+ <button class="btn green" id="hold" style="user-select:none;touch-action:none">💪 Hold to believe</button>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> Progress bars that move backward, ETAs that grow, and the classic stall at 99%. This one also makes you do the work.</div>
+<script>
+let p=0,holding=false,eta=3,done=false;const S=["Reticulating splines","Asking the server nicely","Server said no, asking again","Downloading more RAM (legally)","Untangling the internet","Waiting for the 99% to finish","Almost there (lie)","Feeding the hamster"];
+const H=$('#hold');H.onpointerdown=e=>{e.preventDefault();holding=true};addEventListener('pointerup',()=>holding=false);H.onpointerleave=()=>holding=false;
+setInterval(()=>{if(done)return;if(holding){p+= p<90?rnd(1,4):p<99?.2:0;eta+= rnd(-1,3)}else{p=Math.max(0,p-1.2);eta+=1}
+ if(p>=99){p=99;if(holding&&Math.random()<.02){p=100;done=true;say($('#m'),"✅ Loaded! The content was a picture of a loading bar.","ok")}}
+ $('#bar').style.width=p+'%';$('#pct').textContent=Math.floor(p);$('#eta').textContent=eta>120?Math.round(eta/60)+' minutes':eta+' seconds';
+ if(Math.random()<.08)$('#st').textContent='Status: '+S[rnd(0,S.length-1)]+'…'},120);
+</script>
+</main></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Success</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="success"><script src="../common.js"></script>
+<main><h1>Fatal Success</h1><p class="lede">Your browser ran into a success and needs to celebrate. Please do not turn off your enthusiasm.</p>
+<div class="stage center">
+ <p>Something went extremely right. Click below to experience it.</p>
+ <button class="btn pink" id="go">Experience success</button>
+</div>
+<div class="why"><b>Why it's annoying:</b> Full-screen "crash" style screens make your heart stop even when the news is good. (Press any key or click the tiny link to leave. It's just a div.)</div>
+<div id="bs" style="display:none;position:fixed;inset:0;z-index:200;background:#e8590c;color:#fff;font-family:'Segoe UI',system-ui,sans-serif;padding:8vh 10vw">
+ <div style="font-size:7rem;line-height:1">:)</div>
+ <p style="font-size:1.6rem;max-width:760px">Your PC ran into a success and can continue. We're just collecting some success info, and then we'll continue for you.</p>
+ <p style="font-size:1.6rem"><span id="pc">0</span>% complete</p>
+ <p style="font-size:.9rem;opacity:.85;max-width:760px">For more information about this issue and possible fixes, you won't need any.<br>If you call a support person, give them this info: Stop code: TOO_MUCH_WINNING</p>
+ <a href="#" id="x" style="color:#fff;font-size:.7rem">exit (or press any key)</a>
+</div>
+<script>
+let t;const bs=$('#bs'),pc=$('#pc');
+function close(){bs.style.display='none';clearInterval(t)}
+$('#go').onclick=()=>{bs.style.display='block';let p=0;pc.textContent=0;clearInterval(t);
+ t=setInterval(()=>{p+= p<99?rnd(0,9):0; if(p>99)p=99; if(p===99&&Math.random()<.1)p=rnd(3,40);pc.textContent=p},700)};
+$('#x').onclick=e=>{e.preventDefault();close()};addEventListener('keydown',close);
+</script>
+</main></body></html>

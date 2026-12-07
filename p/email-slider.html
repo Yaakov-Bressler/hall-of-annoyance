@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email by Slider</title><link rel="stylesheet" href="../style.css"></head>
+<body data-page="email-slider"><script src="../common.js"></script>
+<main><h1>Email by Slider</h1><p class="lede">For accessibility*, please enter your email using this slider. (*not accessibility)</p>
+<div class="stage">
+ <p style="font-family:monospace;font-size:1.6rem;min-height:2.2rem;border-bottom:3px dashed var(--ink);overflow-wrap:anywhere"><span id="e"></span><span id="c" style="background:var(--yellow)"></span></p>
+ <input type="range" id="r" min="0" max="0" value="0" style="width:100%;padding:0">
+ <div class="row" style="margin-top:.6rem"><button class="btn" id="add">Add character</button><button class="btn ghost" id="clr">Start over</button><button class="btn green" id="sub">Submit</button></div>
+ <div class="msg" id="m"></div>
+</div>
+<div class="why"><b>Why it's annoying:</b> The slider holds every character, sorted by "vibe" instead of alphabetically, and it reshuffles every time you add one. (Nothing is submitted.)</div>
+<script>
+const base=[..."abcdefghijklmnopqrstuvwxyz0123456789@._-+"];let chars,email='';const r=$('#r');
+const shuffle=()=>{chars=[...base].sort(()=>Math.random()-.5);r.max=chars.length-1;r.value=rnd(0,chars.length-1);show()};
+const show=()=>$('#c').textContent=chars[r.value];r.oninput=show;
+$('#add').onclick=()=>{email+=chars[r.value];$('#e').textContent=email;shuffle()};
+$('#clr').onclick=()=>{email='';$('#e').textContent='';shuffle()};
+$('#sub').onclick=()=>say($('#m'),/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)?"📨 Lovely email. We've forgotten it already.":"That's not an email. That's a cry for help: "+email,/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)?'ok':'bad');
+shuffle();
+</script>
+</main></body></html>
